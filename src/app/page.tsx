@@ -165,11 +165,15 @@ export default function Home() {
       setIsSimulating(false);
       setIncidentsList((prev) =>
         prev.map((item) =>
-          item.id === inc.id && item.status === "DIPROSES_AGEN"
+          item.id === inc.id &&
+          (item.status === "DIPROSES_AGEN" ||
+            item.status === "MENUNGGU_VERIFIKASI")
             ? {
                 ...item,
                 status: "MENUNGGU_VERIFIKASI",
-                assignedAgencySummary: finalDecision.primaryAgency.name,
+                assignedAgencySummary:
+                  finalDecision.primaryAgency?.name ||
+                  item.assignedAgencySummary,
               }
             : item
         )

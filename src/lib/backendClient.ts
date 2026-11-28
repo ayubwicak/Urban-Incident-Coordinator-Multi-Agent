@@ -104,6 +104,10 @@ function normalizeDecision(raw: RawDecision): MultiAgentDecision {
     spatialAndWeatherContext: {
       ...(weather as MultiAgentDecision["spatialAndWeatherContext"]),
       rainProbability: String(weather.rainProbability ?? "-"),
+      // Backend mengirim null bila jarak fasilitas tidak tersedia.
+      distanceToFacilityMeters: Number.isFinite(weather.distanceToFacilityMeters)
+        ? (weather.distanceToFacilityMeters as number)
+        : 0,
     },
     citizenResponseDraft: {
       ...(citizen as MultiAgentDecision["citizenResponseDraft"]),
