@@ -4,7 +4,7 @@ Sistem antarmuka cerdas berbasis **Next.js 14 (App Router) + TypeScript + Tailwi
 
 ---
 
-## 🚀 Fitur Utama Frontend (Siap Demo Hackathon)
+## 🚀 Fitur Utama Frontend
 
 1. **Panel 1: Portal Laporan Warga (LaporWarga AI)**
    - Form input ramah warga dengan dukungan bahasa non-baku/gaul/daerah.
