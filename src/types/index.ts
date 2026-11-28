@@ -1,10 +1,26 @@
 export type PriorityLevel = "P1" | "P2" | "P3" | "P4";
 
+export type UserRole = "warga" | "petugas";
+
+export interface UserAccount {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  role: UserRole;
+  password: string;
+  unit?: string;
+  nip?: string;
+}
+
+export type AuthSession = Omit<UserAccount, "password">;
+
 export interface IncidentReport {
   id: string;
   title: string;
   citizenName: string;
   citizenPhone: string;
+  reporterEmail?: string;
   rawText: string;
   photoUrl: string;
   category: "Infrastruktur" | "Bencana" | "Lingkungan" | "Listrik/Utilitas" | "Lalu Lintas";
@@ -17,9 +33,11 @@ export interface IncidentReport {
   };
   timestamp: string;
   status: "DITERIMA" | "DIPROSES_AGEN" | "MENUNGGU_VERIFIKASI" | "DISPATCHED" | "SELESAI";
+  assignedAgencySummary?: string;
+  citizenFeedback?: string;
 }
 
-export type AgentRole = 
+export type AgentRole =
   | "triage"
   | "policy"
   | "optimizer"
@@ -40,7 +58,7 @@ export interface AgentState {
   name: string;
   title: string;
   status: "idle" | "running" | "completed" | "flagged";
-  progress: number; // 0 - 100
+  progress: number;
   currentActivity: string;
   logs: AgentLog[];
   metrics?: Record<string, string | number>;
@@ -50,7 +68,7 @@ export interface MultiAgentDecision {
   incidentId: string;
   detectedObjects: string[];
   severity: "Rendah" | "Sedang" | "Tinggi" | "Kritis";
-  urgencyScore: number; // 0 - 100
+  urgencyScore: number;
   priorityLevel: PriorityLevel;
   primaryAgency: {
     code: string;
@@ -87,7 +105,7 @@ export interface MultiAgentDecision {
     workloadConflict: boolean;
     budgetApproved: boolean;
     correctionNote: string;
-    confidenceScore: number; // 0 - 100
+    confidenceScore: number;
   };
   draftSPT: {
     sptNumber: string;

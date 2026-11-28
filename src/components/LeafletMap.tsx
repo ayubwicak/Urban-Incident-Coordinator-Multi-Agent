@@ -202,7 +202,7 @@ export default function LeafletMap({
   }, [mode, incidents, selectedIncident, center]);
 
   return (
-    <div className="relative w-full overflow-hidden rounded-xl border border-slate-700/60 shadow-inner">
+    <div className="relative w-full overflow-hidden rounded-lg border border-slate-200 shadow-sm dark:border-slate-800">
       <div ref={mapContainerRef} style={{ height, width: "100%" }} />
     </div>
   );
