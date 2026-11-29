@@ -12,7 +12,7 @@ Sistem antarmuka cerdas berbasis **Next.js 14 (App Router) + TypeScript + Tailwi
    - Pratinjau foto dengan deteksi objek Computer Vision (Bounding Box).
    - Pemilih koordinat GPS interaktif dengan peta Leaflet.
 
-2. **Panel 2: Live Agent Orchestration Console (Nilai Jual Utama)**
+2. **Panel 2: Live Agent Orchestration Console**
    - Visualisasi alur 4 agen spesialis:
      - **Agen 1: Intake & Multimodal Triage Agent** (Konversi teks bebas ke JSON & Visi Komputer).
      - **Agen 2: Policy & Jurisdiction Reasoning Agent** (Penalaran kewenangan RAG Perda/Kepwal).
@@ -116,7 +116,7 @@ DEMO_MODE=false               # Gemini dipakai lebih dulu
 CORS_ORIGIN=http://localhost:3000
 ```
 
-**Fallback otomatis (direkomendasikan untuk lomba):** dengan `DEMO_MODE=false`, backend memanggil Gemini `gemini-3.5-flash-lite` lebih dulu. Kalau key expired, kuota habis, atau network error, pipeline otomatis jatuh ke **keputusan demo deterministik** — tidak perlu mengubah `.env` di tengah demo. Log `Fallback demo aktif...` muncul di SSE agar transparan.
+**Fallback otomatis:** dengan `DEMO_MODE=false`, backend memanggil Gemini `gemini-3.5-flash-lite` lebih dulu. Kalau key expired, kuota habis, atau network error, pipeline otomatis jatuh ke **keputusan demo deterministik** — tidak perlu mengubah `.env` di tengah demo. Log `Fallback demo aktif...` muncul di SSE agar transparan.
 
 Catatan:
 - `@langchain/google-genai` harus menerima key lewat field `apiKey` (sudah diatur di ke-4 agent). Menaruhnya hanya di `.env` tidak cukup.
