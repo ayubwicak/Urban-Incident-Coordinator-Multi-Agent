@@ -354,6 +354,45 @@ export default function Home() {
     }
   };
 
+  const handleCompleteIncident = async (incidentId: string) => {
+    const completionNote = "Penanganan di lokasi telah selesai.";
+    setIncidentsList((prev) =>
+      prev.map((inc) =>
+        inc.id === incidentId
+          ? { ...inc, status: "SELESAI", citizenFeedback: completionNote }
+          : inc
+      )
+    );
+    if (currentIncident.id === incidentId) {
+      setCurrentIncident((prev) => ({
+        ...prev,
+        status: "SELESAI",
+        citizenFeedback: completionNote,
+      }));
+    }
+
+    const backendIncidentId = backendIdsRef.current[incidentId];
+    if (!useLiveBackend || !backendIncidentId) return;
+    try {
+      await updateIncidentStatus(
+        backendIncidentId,
+        "in_progress",
+        "Unit mulai menangani insiden di lokasi.",
+        session?.name || "operator",
+        backendUrl
+      );
+      await updateIncidentStatus(
+        backendIncidentId,
+        "resolved",
+        completionNote,
+        session?.name || "operator",
+        backendUrl
+      );
+    } catch (err) {
+      console.warn("[Backend] gagal mencatat penyelesaian insiden:", err);
+    }
+  };
+
   if (!mounted) {
     return <div className="min-h-screen bg-slate-50 dark:bg-slate-950" />;
   }
@@ -419,6 +458,7 @@ export default function Home() {
                 onSelectIncident={(inc) => setCurrentIncident(inc)}
                 onSubmitReport={handleSubmitReport}
                 onApproveDispatch={handleApproveDispatch}
+                onCompleteIncident={handleCompleteIncident}
                 agentStates={agentStates}
                 logs={logs}
                 isSimulating={isSimulating}
@@ -510,6 +550,7 @@ export default function Home() {
                   decision={decision}
                   onSelectIncident={(inc) => setCurrentIncident(inc)}
                   onApproveDispatch={handleApproveDispatch}
+                  onCompleteIncident={handleCompleteIncident}
                 />
               </div>
             )}
